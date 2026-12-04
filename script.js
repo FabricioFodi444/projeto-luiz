@@ -1,97 +1,33 @@
-// =====================================================================
-//  LISTA DE TAREFAS - TRABALHO DE DESENVOLVIMENTO WEB
-//
-//  Este arquivo tem 3 partes:
-//
-//    PARTE 1 - CONFIGURAÇÃO ..... o nome do grupo            (Missão 1)
-//    PARTE 2 - MISSÕES .......... vocês montam as funções    (Missões 2 a 5)
-//    PARTE 3 - PEÇAS PRONTAS .... NÃO PRECISA MEXER, é só usar
-//
-//  Funciona como um LEGO: as peças já existem (Parte 3).
-//  O trabalho do grupo é encaixar as peças na ordem certa (Parte 2).
-//  O manual de cada peça está no arquivo TRABALHO.md.
-// =====================================================================
-
-
-// =====================================================================
-//  PARTE 1 - CONFIGURAÇÃO
-// =====================================================================
-
-// Endereço da API (o servidor que guarda as tarefas). Não mude.
 const API_URL = "https://api-production-7f711ce6.up.railway.app";
 
-// MISSÃO 1: escrevam o nome do grupo entre as aspas.
-// A turma inteira usa a mesma API. É o nome do grupo que separa
-// as tarefas de vocês das tarefas dos outros grupos.
-// Escolham um nome que nenhum outro grupo vai usar.
-// Exemplo: const NOME_DO_GRUPO = "Grupo 3 - Ana, João e Bia";
 const NOME_DO_GRUPO = "Grupo IV - Fabricio Fodi, Igor Neres, Luciane Pedroso e Vithoria Eichstadt";
 
-
-// =====================================================================
-//  PARTE 2 - MISSÕES
-//  Escreva o código dentro de cada função, embaixo dos comentários.
-// =====================================================================
-
-// ---------------------------------------------------------------------
-// MISSÃO 2: mostrar as tarefas na tela
-// Esta função roda sozinha quando a página abre.
-// ---------------------------------------------------------------------
 async function carregarLista() {
     const tarefas = await buscarTarefas();
     console.log(tarefas);
     desenharTarefas(tarefas);
 }
 
-// ---------------------------------------------------------------------
-// MISSÃO 3: adicionar uma tarefa nova
-// Esta função roda quando alguém clica no botão "Adicionar".
-// ---------------------------------------------------------------------
 async function adicionarTarefa() {
-  // Passo 1: use a peça lerTitulo() e guarde o resultado
-  //          em uma variável chamada titulo.
     const titulo = lerTitulo();
-    console.log(titulo);
-  // Passo 2: use a peça lerPrioridade() e guarde o resultado
-  //          em uma variável chamada prioridade.
+    console.log(titulo);//só pra verificar que dados tao chegando
+
     const prioridade = lerPrioridade();
     console.log(prioridade);
-  // Passo 3: use a peça criarTarefa(titulo, prioridade).
-  //          Não esqueça do await na frente!
+
     await criarTarefa(titulo, prioridade);
-  // Passo 4: use a peça limparFormulario().
     limparFormulario();
-  // Passo 5: chame carregarLista() para a tela atualizar.
-  //          Não esqueça do await na frente!
     await carregarLista();
 }
 
-// ---------------------------------------------------------------------
-// MISSÃO 4: concluir uma tarefa
-// Esta função roda quando alguém clica no botão "Concluir".
-// O "id" é o número da tarefa que foi clicada.
-// ---------------------------------------------------------------------
 async function concluirTarefa(id) {
-  // Passo 1: use a peça mudarStatus(id, "concluida").
-  //          Não esqueça do await na frente!
     await mudarStatus(id, "concluida");
-  // Passo 2: chame carregarLista() para a tela atualizar.
     await carregarLista();
 }
-
-// ---------------------------------------------------------------------
-// MISSÃO 5: apagar uma tarefa
-// Esta função roda quando alguém clica no botão "Apagar".
-// O "id" é o número da tarefa que foi clicada.
-// ---------------------------------------------------------------------
 async function removerTarefa(id) {
-  // Passo 1: use a peça apagarTarefa(id).
-  //          Não esqueça do await na frente!
     await apagarTarefa(id);
-  // Passo 2: chame carregarLista() para a tela atualizar.
     await carregarLista();
 }
-
 
 // =====================================================================
 //  PARTE 3 - PEÇAS PRONTAS
